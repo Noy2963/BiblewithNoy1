@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>ספר יונה — מדריך שלם ללמידה עצמאית (פרק א' – פרק ב', ג')</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdfaf5;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --arch-featured-border: #c98a6b;
+      --emerald-badge-border: #b5d6c9;
+      --btn-secondary-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f5ebd8;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbe8e8;
+      --on-error: #ffffff;
+
+      /* Highlight tokens for verse marking */
+      --hl-yrd-bg: #f6d5c8;
+      --hl-yrd-ink: #7d2e12;
+      --hl-qum-bg: #d4ebe3;
+      --hl-qum-ink: #13473d;
+      --hl-yra-bg: #f3e3bd;
+      --hl-yra-ink: #6b4912;
+      --hl-sar-bg: #e7d8ea;
+      --hl-sar-ink: #532a5c;
+      --hl-sailor-bg: #dde7f0;
+      --hl-sailor-ink: #1e425e;
+      --hl-circle-gold: #e6b84c;
+      --hl-circle-gold-bg: #fdf2d4;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Frank Ruhl Libre', 'Cormorant Garamond', serif;
+      --font-body: 'Heebo', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Heebo', 'Plus Jakarta Sans', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.5vw, 3.85rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.84rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.09);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h2 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Terracotta Defining Treatments */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-badge-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--arch-featured-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    /* Hero & Navigation */
+    .hero-block {
+      padding-block: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+
+    /* Study progress bar */
+    .progress-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .progress-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 220px;
+      flex: 1;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--arch-featured-border);
+      transform: translateY(-1px);
+    }
+
+    /* Arch cards grid */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--arch-featured-border);
+    }
+    .arch-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 2.15rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .arch-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Section containers & tonal bands */
+    .study-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .tonal-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--warm-hairline);
+    }
+    .panel-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .paper-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-badge-border);
+    }
+    .btn-emerald.is-done {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Asymmetric split layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Verse & Quote blocks */
+    .biblical-quote {
+      background: var(--surface-paper);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+    .biblical-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Interactive Geographic Map */
+    .map-box {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toggle-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .toggle-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .toggle-btn.is-active-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Interactive Verse Annotator (Ch. 1:4-16) */
+    .annotator-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .filter-chip.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .verses-scroll {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: 1.24rem;
+      line-height: 2;
+      color: var(--on-surface);
+    }
+    .verse-num {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      margin-inline-end: 6px;
+      vertical-align: middle;
+    }
+    .tok {
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .verses-scroll[data-mode="yrd"] .tok-yrd,
+    .verses-scroll[data-mode="all"] .tok-yrd {
+      background: var(--hl-yrd-bg);
+      color: var(--hl-yrd-ink);
+      font-weight: 700;
+    }
+    .verses-scroll[data-mode="qum"] .tok-qum,
+    .verses-scroll[data-mode="all"] .tok-qum {
+      background: var(--hl-qum-bg);
+      color: var(--hl-qum-ink);
+      font-weight: 700;
+    }
+    .verses-scroll[data-mode="yra"] .tok-yra,
+    .verses-scroll[data-mode="all"] .tok-yra {
+      background: var(--hl-yra-bg);
+      color: var(--hl-yra-ink);
+      font-weight: 700;
+    }
+    .verses-scroll[data-mode="sar"] .tok-sar,
+    .verses-scroll[data-mode="all"] .tok-sar {
+      background: var(--hl-sar-bg);
+      color: var(--hl-sar-ink);
+      font-weight: 700;
+    }
+    .verses-scroll[data-mode="sailors"] .tok-sailor {
+      background: var(--hl-sailor-bg);
+      color: var(--hl-sailor-ink);
+      font-weight: 700;
+    }
+    .verses-scroll[data-mode="sailors"] .tok-jonah {
+      background: var(--hl-yrd-bg);
+      color: var(--hl-yrd-ink);
+      font-weight: 700;
+    }
+    .annotator-insight {
+      margin-top: var(--space-md);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-badge-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.98rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    .verb-pill {
+      display: inline-block;
+      margin: 2px;
+      padding: 2px 9px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .verb-pill.is-jonah {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--arch-featured-border);
+    }
+    .verb-pill.is-sailor {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-badge-border);
+    }
+
+    /* Descent interactive ladder (5 steps) */
+    .descent-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .descent-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .descent-step-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 54px;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .descent-step-btn:hover {
+      background: var(--surface-container-low);
+      transform: translateX(-3px);
+    }
+    .descent-step-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+    .step-depth-badge {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .descent-step-btn.is-active .step-depth-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Midrash & Parallelism */
+    .parallel-diagram {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .parallel-row {
+      display: grid;
+      grid-template-columns: 90px repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .parallel-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .parallel-cell {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .parallel-cell.is-highlighted {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .parallel-cell.is-pair-b {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .parallel-cell.is-pronoun-shift {
+      background: var(--hl-circle-gold-bg);
+      border: 2px solid var(--hl-circle-gold);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Accordion Q&A Bank */
+    .qa-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+    }
+    .select-input {
+      padding-inline-end: var(--space-xl);
+    }
+    .textarea-input {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .qa-item {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .qa-question-btn {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: none;
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1.02rem;
+      min-height: 52px;
+    }
+    .qa-question-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .qa-answer {
+      padding: 0 var(--space-lg) var(--space-md);
+      border-top: var(--warm-hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding-top: var(--space-md);
+    }
+    .qa-answer[hidden] { display: none; }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      text-align: right;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--arch-featured-border);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+    .quiz-feedback.is-ok {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback.is-err {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Collapsible secondary details */
+    details.vocab-drawer {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    details.vocab-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .split-layout,
+      .split-equal,
+      .descent-grid,
+      .qa-controls {
+        grid-template-columns: 1fr;
+      }
+      .parallel-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .verses-scroll {
+        padding: var(--space-md);
+        font-size: 1.12rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-block">
+      <div class="hero-top-row">
+        <span class="badge-emerald">מדריך ללמידה עצמאית בתנ"ך • ספר יונה</span>
+        <span class="badge-terracotta">פרק א' (א–טז) ופרק ב' (א–ג)</span>
+      </div>
+
+      <h1 class="title">המסע מן הבריחה <em>אל בטן השאול</em></h1>
+      <p class="hero-lede">
+        סיכום מלא, מבואר ואינטראקטיבי של פרק א' ופתיחת פרק ב' בספר יונה: השליחות לנינוה והבריחה תרשישה, הקריאה של רב החובל, הסערה וההנגדה למלחים, חמש הירידות של יונה, מדרש הדג והדגה, ניתוח התקבולת בפסוק ג' — ומאגר שאלות ותשובות מלא לבדיקה עצמית.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ מסלול הלימוד העצמאי ◆</div>
+
+      <!-- Progress & Quick Anchor Nav -->
+      <div class="progress-panel" aria-label="מעקב התקדמות בלמידה">
+        <div class="progress-meta">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <strong id="progress-label">השלמתם 0 מתוך 6 יחידות לימוד</strong>
+            <span id="quiz-score-pill" class="badge-emerald">בוחן: טרם בוצע</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">איפוס התקדמות</button>
+      </div>
+
+      <nav class="quick-nav" aria-label="קפיצה מהירה לפרקי המדריך">
+        <a class="nav-pill" href="#unit-1">1. השליחות והבריחה (א', א–ג)</a>
+        <a class="nav-pill" href="#unit-2">2. הסערה ורב החובל (א', ד–טז)</a>
+        <a class="nav-pill" href="#unit-3">3. הנגדה ואדישות (יונה מול המלחים)</a>
+        <a class="nav-pill" href="#unit-4">4. חמש הירידות (שורש יר"ד)</a>
+        <a class="nav-pill" href="#unit-5">5. המדרש: דג מול דגה (ב', א–ב)</a>
+        <a class="nav-pill" href="#unit-6">6. התקבולת בתפילה (ב', ג')</a>
+        <a class="nav-pill" href="#qa-bank">מאגר שאלות ותשובות</a>
+        <a class="nav-pill" href="#self-quiz">בוחן בדיקה עצמית</a>
+      </nav>
+    </header>
+
+    <!-- KEY NUMBERS / SNAPSHOT CARDS -->
+    <section aria-label="תמונת מצב מהירה">
+      <div class="arch-grid">
+        <article class="arch-card is-featured">
+          <span class="arch-kicker">שורש מנחה א'</span>
+          <span class="arch-figure">5 ירידות</span>
+          <span class="arch-caption">מיפו ועד מעי הדג ("יר"ד")</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-kicker">יחסי כוחות בסערה</span>
+          <span class="arch-figure">16 מול 7</span>
+          <span class="arch-caption">פעלי המלחים מול פעלי יונה</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-kicker">המתנה במעי הדג</span>
+          <span class="arch-figure">3 ימים</span>
+          <span class="arch-caption">ושלושה לילות ללא תפילה</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-kicker">שינוי דקדוקי בתפילה</span>
+          <span class="arch-figure">גוף ג' ← ב'</span>
+          <span class="arch-caption">מריחוק לפנייה ישירה לאל</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- UNIT 1: MISSION & FLIGHT -->
+    <section id="unit-1" class="study-section reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">יחידה 01 • פרק א', פסוקים א–ג</span>
+          <h2>הבחירה לברוח ממשימה: <em>נינוה מול תרשישה</em></h2>
+        </div>
+        <button type="button" class="btn btn-emerald" id="done-btn-u1" onclick="toggleUnitDone('u1', this)">סמן יחידה כנלמדת</button>
+      </div>
+
+      <div class="split-layout">
+        <div class="panel-card">
+          <h3>האקספוזיציה המקראית הקצרה</h3>
+          <p>
+            שלושת הפסוקים הראשונים של הספר הם <strong>האקספוזיציה</strong> (פתיחת הסיפור). הכתיבה המקראית מאופיינת בצמצום מכוון: איננו יודעים פרטים על עברו של יונה בן אמתי, מדוע דווקא הוא נבחר, או מה היו חטאי אנשי נינוה. בכתיבה חסכונית כזו, <strong>לכל מילה שכן נמסרת יש משקל כבד</strong>.
+          </p>
+          <p>
+            <strong>השורש המנחה קו"מ:</strong> אלוהים מורה ליונה <em>"קוּם לֵךְ אֶל נִינְוֵה הָעִיר הַגְּדוֹלָה"</em> (בירת אשור, עיר של גויים). יונה אכן מבצע את הפועל הראשון — <em>"וַיָּקָם יוֹנָה"</em> — אך במקום לבצע את השליחות הוא פונה לכיוון ההפוך לגמרי: <em>"לִבְרֹחַ תַּרְשִׁישָׁה מִלִּפְנֵי ה'"</em>.
+          </p>
+          <div class="biblical-quote">
+            "וַיָּקָם יוֹנָה לִבְרֹחַ תַּרְשִׁישָׁה מִלִּפְנֵי ה', וַיֵּרֶד יָפוֹ וַיִּמְצָא אֳנִיָּה בָּאָה תַרְשִׁישׁ..."
+            <cite>יונה פרק א', פסוק ג'</cite>
+          </div>
+          <div style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);">
+            <div class="paper-card" style="padding: var(--space-md);">
+              <strong>כלל לשוני — ה"א המגמה ("תרשישה"):</strong>
+              <p style="margin-top: var(--space-xs);">
+                לעיר קוראים <strong>תרשיש</strong> ולא "תרשישה". האות ה"א שבסוף המילה נקראת <strong>ה"א המגמה</strong> ומשמעותה "אל / לכיוון" (כמו בעברית בת ימינו: "העירה", "מערבה", "הביתה").
+              </p>
+            </div>
+            <div class="paper-card" style="padding: var(--space-md);">
+              <strong>מדוע יונה בורח? (קישור לפרק ד', א–ג):</strong>
+              <p style="margin-top: var(--space-xs);">
+                יונה לא בורח מפחד אישי, אלא מתוך מחלוקת ערכית עם אלוהים: הוא יודע שאלוהים רחום וחנון ויאפשר לאנשי נינוה לחזור בתשובה ולבטל את גזר הדין. לדעת יונה, החוטאים צריכים לתת את הדין על מעשיהם, והוא מסרב להיות שותף למחילה זו.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Map Schematic -->
+        <div class="map-box">
+          <div>
+            <h3>תרשים מסלול הבריחה במרחב</h3>
+            <p style="font-size: 0.94rem; color: var(--on-surface-variant);">
+              לחצו על הכפתורים כדי להשוות בין כיוון השליחות שאליו נשלח יונה לכיוון שאליו הפליג בפועל:
+            </p>
+          </div>
+          <div class="map-controls">
+            <button type="button" class="toggle-btn is-active-emerald" id="map-btn-both" onclick="setMapMode('both')">שני הכיוונים יחד</button>
+            <button type="button" class="toggle-btn" id="map-btn-mission" onclick="setMapMode('mission')">שליחות ה' (לנינוה)</button>
+            <button type="button" class="toggle-btn" id="map-btn-flight" onclick="setMapMode('flight')">בריחת יונה (תרשישה)</button>
+          </div>
+
+          <svg viewBox="0 0 420 230" width="100%" height="230" role="img" aria-label="מפת כיוונים: יפו במרכז, נינוה בצפון-מזרח ותרשיש במערב מעבר לים">
+            <!-- Sea & Land Backdrop -->
+            <rect x="0" y="0" width="420" height="230" rx="10" fill="var(--surface-container-low)" />
+            <!-- Mediterranean Sea on West (Left in standard orientation, note RTL label readability) -->
+            <path d="M 0 0 L 235 0 Q 210 75 225 140 Q 235 190 215 230 L 0 230 Z" fill="var(--tertiary-container)" opacity="0.65" />
+            <text x="115" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-tertiary-container)">הים התיכון (מערב)</text>
+            <text x="325" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)">היבשה והמזרח הקדום</text>
+
+            <!-- Compass hint -->
+            <g transform="translate(382, 30)" aria-hidden="true">
+              <circle cx="0" cy="0" r="16" fill="var(--surface-paper)" stroke="var(--outline-variant)" />
+              <text x="0" y="-4" text-anchor="middle" font-size="9" font-weight="700" fill="var(--on-surface)">צפון</text>
+              <text x="0" y="10" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">▲</text>
+            </g>
+
+            <!-- Mission Route (Yaffo -> Nineveh, Northeast) -->
+            <g id="svg-route-mission" style="transition: opacity 220ms ease;">
+              <path d="M 225 145 Q 285 95 345 55" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="6 4" />
+              <polygon points="348,53 336,54 342,64" fill="var(--tertiary)" />
+              <rect x="242" y="64" width="94" height="22" rx="11" fill="var(--tertiary-container)" stroke="var(--tertiary)" />
+              <text x="289" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-tertiary-container)">צו ה': קום לך</text>
+            </g>
+
+            <!-- Flight Route (Yaffo -> Tarshish, West) -->
+            <g id="svg-route-flight" style="transition: opacity 220ms ease;">
+              <path d="M 220 145 Q 130 135 55 100" fill="none" stroke="var(--primary)" stroke-width="3.5" />
+              <polygon points="51,98 63,97 58,108" fill="var(--primary)" />
+              <rect x="86" y="144" width="110" height="22" rx="11" fill="var(--primary-container)" stroke="var(--primary)" />
+              <text x="141" y="159" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">בריחה: תרשישה</text>
+            </g>
+
+            <!-- Cities -->
+            <!-- Yaffo -->
+            <circle cx="222" cy="145" r="7" fill="var(--on-surface)" />
+            <text x="234" y="165" font-size="13" font-weight="700" fill="var(--on-surface)">נמל יפו</text>
+
+            <!-- Nineveh -->
+            <circle cx="352" cy="52" r="8" fill="var(--tertiary)" />
+            <text x="352" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-tertiary-container)">נינוה (אשור)</text>
+
+            <!-- Tarshish -->
+            <circle cx="48" cy="96" r="8" fill="var(--primary)" />
+            <text x="58" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">תרשיש (מערב)</text>
+          </svg>
+
+          <p id="map-caption" style="font-size: 0.94rem; color: var(--on-surface); margin: 0;">
+            <strong>הניגוד המרחבי:</strong> יונה בוחר להפליג מערבה אל תוך הים הפתוח, הרחק מן היבשה ומנינוה שבמזרח — מתוך מחשבה (מוטעית) שאפשר להתרחק מנוכחות האל.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 2: THE STORM & INTERACTIVE VERSE ANNOTATOR -->
+    <section id="unit-2" class="study-section reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">יחידה 02 • פרק א', פסוקים ד–טז</span>
+          <h2>הסערה בים והקריאה להתעורר: <em>מנתח הפסוקים האינטראקטיבי</em></h2>
+        </div>
+        <button type="button" class="btn btn-emerald" id="done-btn-u2" onclick="toggleUnitDone('u2', this)">סמן יחידה כנלמדת</button>
+      </div>
+
+      <p>
+        בפרק א' פסוקים ד–טז משתמש הכתוב ב<strong>מילים מנחות</strong> (שורשים שחוזרים שוב ושוב ומעבירים מסר מרכזי) וב<strong>הנגדה</strong> בין התנהגות המלחים להתנהגותו של יונה. בחרו שכבת סימון מתחת וראו כיצד הטקסט המקראי חושף את הסיפור:
+      </p>
+
+      <div class="panel-card">
+        <div class="annotator-toolbar" role="group" aria-label="סינון סימונים בפסוקים">
+          <button type="button" class="filter-chip is-active" id="chip-all" onclick="setVerseMode('all', this)">הצג כל השורשים המנחים</button>
+          <button type="button" class="filter-chip" id="chip-yrd" onclick="setVerseMode('yrd', this)">שורש יר"ד (ירידה)</button>
+          <button type="button" class="filter-chip" id="chip-qum" onclick="setVerseMode('qum', this)">שורש קו"מ (התעוררות)</button>
+          <button type="button" class="filter-chip" id="chip-yra" onclick="setVerseMode('yra', this)">שורש יר"א (יראה)</button>
+          <button type="button" class="filter-chip" id="chip-sar" onclick="setVerseMode('sar', this)">שורש סע"ר (הים)</button>
+          <button type="button" class="filter-chip" id="chip-sailors" onclick="setVerseMode('sailors', this)">פעלי המלחים מול יונה</button>
+          <button type="button" class="filter-chip" id="chip-none" onclick="setVerseMode('none', this)">טקסט נקי</button>
+        </div>
+
+        <div class="verses-scroll" id="verses-container" data-mode="all">
+          <span class="verse-num">ד</span> וַה' הֵטִיל רוּחַ גְּדוֹלָה אֶל הַיָּם, וַיְהִי <span class="tok tok-sar">סַעַר</span> גָּדוֹל בַּיָּם, וְהָאֳנִיָּה חִשְּׁבָה לְהִשָּׁבֵר.
+          <span class="verse-num">ה</span> <span class="tok tok-yra tok-sailor">וַיִּירְאוּ</span> הַמַּלָּחִים <span class="tok tok-sailor">וַיִּזְעֲקוּ</span> אִישׁ אֶל אֱלֹהָיו <span class="tok tok-sailor">וַיָּטִלוּ</span> אֶת הַכֵּלִים אֲשֶׁר בָּאֳנִיָּה אֶל הַיָּם לְהָקֵל מֵעֲלֵיהֶם. וְיוֹנָה <span class="tok tok-yrd tok-jonah">יָרַד</span> אֶל יַרְכְּתֵי הַסְּפִינָה <span class="tok tok-jonah">וַיִּשְׁכַּב</span> <span class="tok tok-jonah">וַיֵּרָדַם</span>.
+          <span class="verse-num">ו</span> <span class="tok tok-sailor">וַיִּקְרַב</span> אֵלָיו רַב הַחֹבֵל <span class="tok tok-sailor">וַיֹּאמֶר</span> לוֹ: "מַה לְּךָ נִרְדָּם? <span class="tok tok-qum">קוּם</span>, קְרָא אֶל אֱלֹהֶיךָ, אוּלַי יִתְעַשֵּׁת הָאֱלֹהִים לָנוּ וְלֹא נֹאבֵד".
+          <span class="verse-num">ז</span> <span class="tok tok-sailor">וַיֹּאמְרוּ</span> אִישׁ אֶל רֵעֵהוּ: "לְכוּ וְנַפִּילָה גוֹרָלוֹת וְנֵדְעָה בְּשֶׁלְּמִי הָרָעָה הַזֹּאת לָנוּ". <span class="tok tok-sailor">וַיַּפִּלוּ</span> גּוֹרָלוֹת, וַיִּפֹּל הַגּוֹרָל עַל יוֹנָה.
+          <span class="verse-num">ח</span> <span class="tok tok-sailor">וַיֹּאמְרוּ</span> אֵלָיו: "הַגִּידָה נָּא לָנוּ בַּאֲשֶׁר לְמִי הָרָעָה הַזֹּאת לָנוּ, מַה מְּלַאכְתְּךָ? וּמֵאַיִן תָּבוֹא? מָה אַרְצֶךָ? וְאֵי מִזֶּה עַם אָתָּה?"
+          <span class="verse-num">ט</span> <span class="tok tok-jonah">וַיֹּאמֶר</span> אֲלֵיהֶם: "עִבְרִי אָנֹכִי, וְאֶת ה' אֱלֹהֵי הַשָּׁמַיִם אֲנִי <span class="tok tok-yra">יָרֵא</span> אֲשֶׁר עָשָׂה אֶת הַיָּם וְאֶת הַיַּבָּשָׁה."
+          <span class="verse-num">י</span> <span class="tok tok-yra tok-sailor">וַיִּירְאוּ</span> הָאֲנָשִׁים <span class="tok tok-yra">יִרְאָה</span> גְדוֹלָה <span class="tok tok-sailor">וַיֹּאמְרוּ</span> אֵלָיו: "מַה זֹּאת עָשִׂיתָ?" כִּי יָדְעוּ הָאֲנָשִׁים כִּי מִלִּפְנֵי ה' הוּא בֹרֵחַ כִּי הִגִּיד לָהֶם.
+          <span class="verse-num">יא</span> <span class="tok tok-sailor">וַיֹּאמְרוּ</span> אֵלָיו: "מַה נַּעֲשֶׂה לָּךְ וְיִשְׁתֹּק הַיָּם מֵעָלֵינוּ, כִּי הַיָּם הוֹלֵךְ <span class="tok tok-sar">וְסֹעֵר</span>?"
+          <span class="verse-num">יב</span> <span class="tok tok-jonah">וַיֹּאמֶר</span> אֲלֵיהֶם: "שָׂאוּנִי וַהֲטִילֻנִי אֶל הַיָּם וְיִשְׁתֹּק הַיָּם מֵעֲלֵיכֶם, כִּי יוֹדֵעַ אָנִי כִּי בְשֶׁלִּי <span class="tok tok-sar">הַסַּעַר</span> הַגָּדוֹל הַזֶּה עֲלֵיכֶם."
+          <span class="verse-num">יג</span> <span class="tok tok-sailor">וַיַּחְתְּרוּ</span> הָאֲנָשִׁים לְהָשִׁיב אֶל הַיַּבָּשָׁה וְלֹא יָכֹלוּ, כִּי הַיָּם הוֹלֵךְ <span class="tok tok-sar">וְסֹעֵר</span> עֲלֵיהֶם.
+          <span class="verse-num">יד</span> <span class="tok tok-sailor">וַיִּקְרְאוּ</span> אֶל ה' <span class="tok tok-sailor">וַיֹּאמְרוּ</span>: "אָנָּה ה', אַל נָא נֹאבְדָה בְּנֶפֶשׁ הָאִישׁ הַזֶּה, וְאַל תִּתֵּן עָלֵינוּ דָּם נָקִיא, כִּי אַתָּה ה', כַּאֲשֶׁר חָפַצְתָּ עָשִׂיתָ."
+          <span class="verse-num">טו</span> <span class="tok tok-sailor">וַיִּשְׂאוּ</span> אֶת יוֹנָה <span class="tok tok-sailor">וַיְטִלֻהוּ</span> אֶל הַיָּם, וַיַּעֲמֹד הַיָּם מִזַּעְפּוֹ.
+          <span class="verse-num">טז</span> <span class="tok tok-yra tok-sailor">וַיִּירְאוּ</span> הָאֲנָשִׁים <span class="tok tok-yra">יִרְאָה</span> גְדוֹלָה אֶת ה' <span class="tok tok-sailor">וַיִּזְבְּחוּ</span> זֶבַח לַה' <span class="tok tok-sailor">וַיִּדְּרוּ</span> נְדָרִים.
+        </div>
+
+        <div class="annotator-insight" id="annotator-insight">
+          <strong>תובנת השכבה:</strong> השורשים המנחים <strong>יר"ד, קו"מ, יר"א וסע"ר</strong> משרטטים את הדרמה כולה: בעוד הים הולך וסוער והמלחים עוברים מפחד טבעי ליראת ה' אמתית, יונה יורד מטה ונרדם — עד שקריאת רב החובל ("קום") מכריחה אותו להגיב.
+        </div>
+      </div>
+
+      <!-- Captain's call, Piyyut, Hannah Senesh & Debate -->
+      <div class="split-equal">
+        <div class="tonal-band">
+          <h3>קריאת רב החובל, פיוט הסליחות ושיר חנה סנש</h3>
+          <p>
+            רב החובל אינו מבין את האדישות של יונה בלב הסערה ומעיר אותו: <em>"מַה לְּךָ נִרְדָּם? קוּם, קְרָא אֶל אֱלֹהֶיךָ!"</em> (פסוק ו').
+          </p>
+          <p>
+            <strong>הפיוט "בן אדם, מה לך נרדם":</strong> מתוך פסוק זה צמח פיוט הסליחות הידוע (שמחברו אינו ידוע), הנאמר לפנות בוקר בחודש אלול ובעשרת ימי תשובה. השינה והעייפות הן <strong>מטאפורה</strong> לשקיעה בשאננות ובאדישות, והקריאה לקום משמעותה יציאה מאדישות אל מעשה ותשובה.
+          </p>
+          <div class="paper-card" style="margin-top: var(--space-sm);">
+            <strong>השוואה לשירה של חנה סנש — "בדרך":</strong>
+            <blockquote style="margin: var(--space-xs) 0; padding-inline-start: var(--space-md); border-inline-start: 3px solid var(--secondary); font-family: var(--font-headline); font-size: 1.08rem;">
+              קוֹל קָרָא וְהָלַכְתִּי, / הָלַכְתִּי כִּי קָרָא הַקּוֹל.<br>
+              הָלַכְתִּי לְבַל אֶפּוֹל, / אַךְ עַל פָּרָשַׁת דְּרָכִים<br>
+              סָתַמְתִּי אָזְנַי בַּלֹּבֶן הַקַּר / וּבָכִיתִי כִּי אִבַּדְתִּי דָּבָר.
+            </blockquote>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              בדומה ליונה, גם בשיר נשמע קול שקורא לאדם לפעול — אך בצומת דרכים מתרחש רגע של אטימת אוזניים והחמצה ("סָתַמְתִּי אָזְנַי").
+            </p>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>שאלת הוויכוח (דיבייט): האם יונה באמת התעורר?</h3>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+            לחצו בין שתי העמדות ובדקו את ההוכחות מן הפסוקים:
+          </p>
+          <div class="map-controls" style="margin-bottom: var(--space-md);">
+            <button type="button" class="toggle-btn is-active" id="deb-btn-passive" onclick="setDebateSide('passive')">עמדה א': יונה נשאר פסיבי</button>
+            <button type="button" class="toggle-btn" id="deb-btn-active" onclick="setDebateSide('active')">עמדה ב': יונה כן עבר תהליך</button>
+          </div>
+          <div id="debate-content" class="paper-card">
+            <h4 style="margin: 0 0 var(--space-xs) 0; color: var(--primary);">יונה נותר באדישותו ובפסיביות שלו</h4>
+            <ul style="margin: 0; padding-inline-start: 1.2rem; display: grid; gap: var(--space-xs);">
+              <li>רב החובל דרש ממנו: <em>"קום, קרא אל אלוהיך"</em> — אך יונה <strong>אינו מתפלל</strong> בשום שלב בפרק א'!</li>
+              <li>הוא אינו יוזם שיחה: הוא מדבר רק אחרי שהגורל נופל עליו והמלחים שואלים אותו סדרת שאלות (פסוקים ז–ט).</li>
+              <li>אפילו את הפתרון הוא לא מבצע בעצמו אלא מבקש מהמלחים לעשות במקומו: <em>"שָׂאוּנִי וַהֲטִילֻנִי אֶל הַיָּם"</em> (פסוק י"ב).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 3: CONTRAST & MODERN COMMENTARY -->
+    <section id="unit-3" class="study-section reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">יחידה 03 • הנגדה ספרותית ופרשנות</span>
+          <h2>יונה מול המלחים והים: <em>אדישות מול אקטיביות</em></h2>
+        </div>
+        <button type="button" class="btn btn-emerald" id="done-btn-u3" onclick="toggleUnitDone('u3', this)">סמן יחידה כנלמדת</button>
+      </div>
+
+      <div class="split-layout">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">יונה (פסיביות ונסיגה)</th>
+                <th style="width: 52%;">המלחים (אקטיביות וסולידריות)</th>
+                <th style="width: 24%;">הים (עוצמה משתנה)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="verb-pill is-jonah">וַיָּקָם לִבְרֹחַ</span>
+                  <span class="verb-pill is-jonah">וַיֵּרֶד</span>
+                  <span class="verb-pill is-jonah">וַיִּמְצָא</span>
+                  <span class="verb-pill is-jonah">וַיִּתֵּן שְׂכָרָהּ</span>
+                  <span class="verb-pill is-jonah">וַיֵּרֶד</span>
+                  <span class="verb-pill is-jonah">וַיִּשְׁכַּב</span>
+                  <span class="verb-pill is-jonah">וַיֵּרָדַם</span>
+                </td>
+                <td>
+                  <span class="verb-pill is-sailor">וַיִּירְאוּ</span>
+                  <span class="verb-pill is-sailor">וַיִּזְעֲקוּ</span>
+                  <span class="verb-pill is-sailor">וַיָּטִלוּ (כלים)</span>
+                  <span class="verb-pill is-sailor">וַיִּקְרַב</span>
+                  <span class="verb-pill is-sailor">וַיֹּאמֶר / וַיֹּאמְרוּ</span>
+                  <span class="verb-pill is-sailor">וַיַּפִּלוּ (גורלות)</span>
+                  <span class="verb-pill is-sailor">וַיַּחְתְּרוּ</span>
+                  <span class="verb-pill is-sailor">וַיִּקְרְאוּ אֶל ה'</span>
+                  <span class="verb-pill is-sailor">וַיִּשְׂאוּ וַיְטִלֻהוּ</span>
+                  <span class="verb-pill is-sailor">וַיִּירְאוּ אֶת ה'</span>
+                  <span class="verb-pill is-sailor">וַיִּזְבְּחוּ</span>
+                  <span class="verb-pill is-sailor">וַיִּדְּרוּ נְדָרִים</span>
+                </td>
+                <td>
+                  <span class="verb-pill">הוֹלֵךְ וְסֹעֵר</span>
+                  <span class="verb-pill">וַיַּעֲמֹד מִזַּעְפּוֹ</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>אפיון:</strong> מתרחק, שוקע בשינה ומנותק ממצוקת הסובבים.</td>
+                <td><strong>אפיון:</strong> מניעים את העלילה, נאבקים להציל את יונה (חותרים ליבשה) ומתקדמים ליראת ה'.</td>
+                <td><strong>אפיון:</strong> משקף את התעצמות הזעם ואת הרגיעה מיד עם הטלת יונה.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <h3>הכלי הספרותי: הנגדה</h3>
+            <p style="font-size: 0.96rem;">
+              <strong>הנגדה</strong> היא כלי ספרותי שמעצב דמות באמצעות הצבת ניגוד ישיר או עקיף מולה. מול ים שעולה וגועש ומול מלחים שפועלים ללא הפסקה, מתפללים וחותרים — בולטת עוד יותר אדישותו של יונה היורד ונרדם.
+            </p>
+          </div>
+
+          <div class="paper-card">
+            <h4 style="margin: 0 0 var(--space-xs) 0; color: var(--primary);">פרשנות מאיר שלו ("הנביא הראשון")</h4>
+            <p style="font-size: 0.94rem;">
+              מאיר שלו שואל כיצד ניתן להירדם בסערה כזו, ומשיב שיונה <strong>נמלט מן המציאות אל השינה</strong>. לדעת שלו, שנתו של יונה מבטאת אמנם <strong>ייאוש עמוק</strong>, אך גם <strong>אנוכיות ואדישות</strong>: יונה יכול היה להודות מיד באשמתו, לסייע במאמצי ההצלה או להתפלל למען המלחים (כפי שיתפלל למען עצמו בפרק ב'). חוסר העשייה שלו כאן מרמז ליחסו האדיש לגורל אנשי נינוה בהמשך הספר.
+            </p>
+          </div>
+
+          <div class="tonal-band" style="padding: var(--space-md);">
+            <strong>שתי הוכחות חשובות למבחן מן הטקסט:</strong>
+            <ul style="margin: var(--space-xs) 0 0 0; padding-inline-start: 1.2rem; font-size: 0.94rem;">
+              <li><strong>יונה ידע שאינו יכול לברוח מה':</strong> אף שבחר בים (אולי מתוך תפיסה טריטוריאלית שהאל שולט רק ביבשה), בפסוק ט' הוא מצהיר: <em>"אֶת ה' אֱלֹהֵי הַשָּׁמַיִם אֲנִי יָרֵא אֲשֶׁר עָשָׂה אֶת הַיָּם וְאֶת הַיַּבָּשָׁה"</em>.</li>
+              <li><strong>יונה ידע שהסערה בגללו:</strong> בפסוק י"ב אומר מפורשות: <em>"כִּי יוֹדֵעַ אָנִי כִּי בְשֶׁלִּי הַסַּעַר הַגָּדוֹל הַזֶּה עֲלֵיכֶם"</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 4: THE 5 DESCENTS -->
+    <section id="unit-4" class="study-section reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">יחידה 04 • שורש מנחה יר"ד</span>
+          <h2>תרשים ירידתו של יונה: <em>מנמל יפו עד "בטן שאול"</em></h2>
+        </div>
+        <button type="button" class="btn btn-emerald" id="done-btn-u4" onclick="toggleUnitDone('u4', this)">סמן יחידה כנלמדת</button>
+      </div>
+
+      <p>
+        לפועל <strong>"ירד"</strong> שתי משמעויות שלובות בסיפור יונה: <strong>מילולית</strong> — מעבר ממקום גבוה למקום נמוך; ו<strong>מטאפורית-רוחנית</strong> — הידרדרות במצב האדם, נתק מהאל ואדישות. לחצו על כל שלב במדרגות הירידה כדי לראות את הציטוט ואת משמעותו:
+      </p>
+
+      <div class="descent-grid">
+        <div class="descent-steps" role="list" aria-label="שלבי הירידה של יונה">
+          <button type="button" class="descent-step-btn is-active" id="dstep-1" onclick="selectDescent(1)">
+            <span class="step-depth-badge">1</span>
+            <span><strong>ירידה אל נמל יפו</strong> — נקודת היציאה לבריחה</span>
+          </button>
+          <button type="button" class="descent-step-btn" id="dstep-2" onclick="selectDescent(2)">
+            <span class="step-depth-badge">2</span>
+            <span><strong>ירידה אל הספינה לתרשיש</strong> — עלייה להפלגה לכיוון ההפוך</span>
+          </button>
+          <button type="button" class="descent-step-btn" id="dstep-3" onclick="selectDescent(3)">
+            <span class="step-depth-badge">3</span>
+            <span><strong>ירידה אל ירכתי הספינה</strong> — הסתגרות ושינה בסערה</span>
+          </button>
+          <button type="button" class="descent-step-btn" id="dstep-4" onclick="selectDescent(4)">
+            <span class="step-depth-badge">4</span>
+            <span><strong>הטלה אל מעמקי הים</strong> — שקיעה במים הסוערים</span>
+          </button>
+          <button type="button" class="descent-step-btn" id="dstep-5" onclick="selectDescent(5)">
+            <span class="step-depth-badge">5</span>
+            <span><strong>שהייה במעי הדג / בטן שאול</strong> — התחתית המוחלטת</span>
+          </button>
+        </div>
+
+        <div class="panel-card" id="descent-detail" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <!-- Populated dynamically + safe initial state -->
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge-terracotta" id="descent-stage-tag">שלב 1 מתוך 5</span>
+            <span class="badge-emerald" id="descent-root-tag">מופיע השורש: יר"ד</span>
+          </div>
+          <h3 id="descent-title">הנמל ביפו שממנו יונה מפליג</h3>
+          <div class="biblical-quote" id="descent-quote">"וַיֵּרֶד יָפוֹ" (פרק א', ג')</div>
+          <p id="descent-meaning">
+            <strong>משמעות הירידה:</strong> יונה עוזב את ארץ ישראל ואת מקום הנבואה, ויורד פיזית אל מישור החוף ונמל יפו. זהו הצעד הראשון של ניתוק פיזי ורוחני מצו ה'.
+          </p>
+
+          <!-- Visual depth gauge SVG -->
+          <svg viewBox="0 0 360 110" width="100%" height="110" role="img" aria-label="מד עומק הירידה של יונה">
+            <rect x="0" y="0" width="360" height="110" rx="8" fill="var(--surface-paper)" stroke="var(--outline-variant)" />
+            <line x1="35" y1="22" x2="325" y2="88" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4" />
+            <circle cx="45" cy="24" r="9" fill="var(--primary)" id="depth-dot-1" />
+            <circle cx="115" cy="40" r="7" fill="var(--outline-variant)" id="depth-dot-2" />
+            <circle cx="185" cy="56" r="7" fill="var(--outline-variant)" id="depth-dot-3" />
+            <circle cx="255" cy="72" r="7" fill="var(--outline-variant)" id="depth-dot-4" />
+            <circle cx="320" cy="87" r="7" fill="var(--outline-variant)" id="depth-dot-5" />
+            <text x="45" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">1. יפו</text>
+            <text x="115" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">2. ספינה</text>
+            <text x="185" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">3. ירכתיים</text>
+            <text x="255" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">4. הים</text>
+            <text x="320" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">5. הדג</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Vocab drawer for Ch 2:1-3 -->
+      <details class="vocab-drawer">
+        <summary>
+          <span>מחסן מילים חיוני לפרק ב', פסוקים א–ג (לחצו לפתיחה)</span>
+          <span>+</span>
+        </summary>
+        <div style="margin-top: var(--space-md); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: var(--space-md);">
+          <div class="paper-card" style="padding: var(--space-md);">
+            <strong>וַיְמַן (שורש מנ"י/ה)</strong>
+            <p style="font-size: 0.92rem; margin-top: 4px;">זימן, הכין, שלח לתפקיד. ה' מינה דג גדול להציל את יונה מטביעה.</p>
+          </div>
+          <div class="paper-card" style="padding: var(--space-md);">
+            <strong>מְעֵי (הדג)</strong>
+            <p style="font-size: 0.92rem; margin-top: 4px;">בטן, קרביו הפנימיים של הדג.</p>
+          </div>
+          <div class="paper-card" style="padding: var(--space-md);">
+            <strong>בֶּטֶן שְׁאוֹל</strong>
+            <p style="font-size: 0.92rem; margin-top: 4px;">"שאול" הוא עולם המתים הנחשב למקום הנמוך מכול ("שאול תחתיות"). הביטוי מסמל תחושה של חנק, מוות ותהום.</p>
+          </div>
+          <div class="paper-card" style="padding: var(--space-md);">
+            <strong>שִׁוַּעְתִּי (שורש שו"ע)</strong>
+            <p style="font-size: 0.92rem; margin-top: 4px;">זעקתי לעזרה והתפללתי מתוך מצוקה קשה.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- UNIT 5: THE MIDRASH (YALKUT SHIMONI) -->
+    <section id="unit-5" class="study-section reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">יחידה 05 • פרק ב', פסוקים א–ב ומדרש חז"ל</span>
+          <h2>מדוע חיכה יונה 3 ימים? <em>מדרש הדג והדגה</em></h2>
+        </div>
+        <button type="button" class="btn btn-emerald" id="done-btn-u5" onclick="toggleUnitDone('u5', this)">סמן יחידה כנלמדת</button>
+      </div>
+
+      <div class="split-layout">
+        <div class="panel-card">
+          <h3>איך נולד המדרש? זיהוי הפער בטקסט</h3>
+          <p>
+            <strong>מדרש</strong> הוא שיטה פרשנית של חז"ל (חכמינו זיכרונם לברכה) שזיהו שאלה או שינוי זעיר בפסוקים וכתבו סיפור עמוק כדי להסבירו (פרשנים כגון רש"י התבססו עליהם רבות).
+          </p>
+          <p>
+            השוואה מדויקת בין שני הפסוקים הפותחים את פרק ב' מגלה פער מפתיע:
+          </p>
+          <div class="split-equal" style="gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div class="paper-card" style="padding: var(--space-md);">
+              <span class="badge-terracotta">פסוק א' — שותק</span>
+              <p style="font-family: var(--font-headline); font-size: 1.15rem; margin-top: var(--space-xs);">
+                "וַיְהִי יוֹנָה בִּמְעֵי <strong>הַדָּג</strong> שְׁלֹשָׁה יָמִים וּשְׁלֹשָׁה לֵילוֹת"
+              </p>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant);">יונה בתחתית הים — ועדיין אינו מתפלל.</p>
+            </div>
+            <div class="paper-card" style="padding: var(--space-md); border-color: var(--tertiary);">
+              <span class="badge-emerald">פסוק ב' — מתפלל</span>
+              <p style="font-family: var(--font-headline); font-size: 1.15rem; margin-top: var(--space-xs);">
+                "וַיִּתְפַּלֵּל יוֹנָה אֶל ה' אֱלֹהָיו מִמְּעֵי <strong>הַדָּגָה</strong>"
+              </p>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant);">שינוי זעיר בלשון נקבה: <strong>דָּג ← דָּגָה!</strong></p>
+            </div>
+          </div>
+
+          <p>
+            <strong>המסקנה הרעיונית ("לרדת מהעץ"):</strong> יונה "טיפס על עץ" של עקשנות ושתיקה. לפי המדרש, העברתו מהדג אל הדגה הייתה <strong>ירידה נוספת</strong> שהחריפה את המצוקה ושברה את עקשנותו — עד שהכיר בטעותו ופנה אל אלוהים.
+          </p>
+        </div>
+
+        <div class="tonal-band">
+          <h3>עלילת מדרש ילקוט שמעוני (רמז תק"נ)</h3>
+          <ol style="margin: var(--space-sm) 0 0 0; padding-inline-start: 1.3rem; display: grid; gap: var(--space-sm);">
+            <li><strong>שלושה ימים ללא תפילה:</strong> ה' הרחיב ליונה מקום במעי <strong>דג זכר</strong> כדי שלא יצטער, אך יונה לא התפלל.</li>
+            <li><strong>העונש החדש:</strong> אמר הקב"ה: "אני מזמן <strong>דגה מעוברת</strong> (בהיריון) שבה שס"ה (365) אלפים רבבות דגים קטנים בתוכה, כדי שיצטער ויתפלל לפניי".</li>
+            <li><strong>המשא ומתן עם הלוויתן:</strong> הדגה דרשה מהדג לפלוט את הנביא, והדג ביקש הוכחה. הלכו אל <strong>הלוויתן — מלך על כל דגי הים</strong>, שאישר שאכן הקב"ה שלח אותה.</li>
+            <li><strong>הפליטה והבליעה:</strong> פלט הדג את יונה ובלעתו הדגה.</li>
+            <li><strong>התפילה מתוך הדוחק:</strong> מתוך הצער הגדול, <strong>הדוחק והטינוף</strong> לצד המוני הדגיגונים, יונה כיוון מיד את לבו לתפילה — ולכן כתוב: <em>"מִמְּעֵי הַדָּגָה"</em>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Creative Prompt ("Message in a Bottle") saved via notebookAppApi -->
+      <div class="panel-card">
+        <h3>תרגיל כתיבה אישית: משפט בבקבוק מבטן הדגה</h3>
+        <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+          דמיינו שיונה היה יכול לשלוח משפט אחד בבקבוק ממעמקי בטן הדגה הצפופה אל פני המים. מה לדעתכם היה כותב? (המשפט שתכתבו נשמר אוטומטית בסביבת הלמידה שלכם).
+        </p>
+        <div class="field-group">
+          <label class="field-label" for="bottle-input">המשפט של יונה בבקבוק:</label>
+          <textarea id="bottle-input" class="textarea-input" placeholder="לדוגמה: ניסיתי לברוח מהשליחות ומהאחריות, אבל הגעתי לתחתית והבנתי שאין מקום רחוק ממך..." oninput="saveBottleMessage(this.value)"></textarea>
+          <span id="bottle-status" style="font-size: 0.85rem; color: var(--tertiary); font-weight: 600;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 6: PARALLELISM IN CHAPTER 2:3 -->
+    <section id="unit-6" class="study-section reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">יחידה 06 • פרק ב', פסוק ג'</span>
+          <h2>תרשים התקבולת: <em>מדיבור "על אלוהים" לפנייה "אליך"</em></h2>
+        </div>
+        <button type="button" class="btn btn-emerald" id="done-btn-u6" onclick="toggleUnitDone('u6', this)">סמן יחידה כנלמדת</button>
+      </div>
+
+      <p>
+        <strong>תקבולת</strong> היא אמצעי שירי במקרא שבו פסוק מתחלק לשתי צלעות מקבילות זו לזו. השוואה בין הצלעות עוזרת להבין מילים קשות (כמו <em>שִׁוַּעְתִּי</em> מתוך <em>קָרָאתִי</em>), אך גם חושפת שינוי דרמטי. לחצו על זוגות התקבולת מתחת כדי לראות את הניתוח:
+      </p>
+
+      <div class="parallel-diagram">
+        <div class="annotator-toolbar" style="margin-bottom: 0;">
+          <button type="button" class="filter-chip is-active" id="par-btn-all" onclick="highlightParallel('shift', this)">השינוי הדקדוקי (גוף ג' ← גוף ב')</button>
+          <button type="button" class="filter-chip" id="par-btn-call" onclick="highlightParallel('call', this)">איבר נרדף 1: קָרָאתִי ↔ שִׁוַּעְתִּי</button>
+          <button type="button" class="filter-chip" id="par-btn-place" onclick="highlightParallel('place', this)">איבר נרדף 2: מִצָּרָה לִי ↔ מִבֶּטֶן שְׁאוֹל</button>
+          <button type="button" class="filter-chip" id="par-btn-answer" onclick="highlightParallel('answer', this)">איבר נרדף 3: וַיַּעֲנֵנִי ↔ שָׁמַעְתָּ קוֹלִי</button>
+        </div>
+
+        <div class="parallel-row">
+          <div class="parallel-label">צלע א'</div>
+          <button type="button" class="parallel-cell" id="pc-a1" onclick="highlightParallel('call', document.getElementById('par-btn-call'))">קָרָאתִי</button>
+          <button type="button" class="parallel-cell" id="pc-a2" onclick="highlightParallel('place', document.getElementById('par-btn-place'))">מִצָּרָה לִי</button>
+          <button type="button" class="parallel-cell" id="pc-a3" onclick="highlightParallel('shift', document.getElementById('par-btn-all'))">אֶל ה'</button>
+          <button type="button" class="parallel-cell is-pronoun-shift" id="pc-a4" onclick="highlightParallel('shift', document.getElementById('par-btn-all'))">וַיַּעֲנֵנִי</button>
+        </div>
+
+        <div class="parallel-row">
+          <div class="parallel-label">צלע ב'</div>
+          <button type="button" class="parallel-cell" id="pc-b2" onclick="highlightParallel('place', document.getElementById('par-btn-place'))">מִבֶּטֶן שְׁאוֹל</button>
+          <button type="button" class="parallel-cell" id="pc-b1" onclick="highlightParallel('call', document.getElementById('par-btn-call'))">שִׁוַּעְתִּי</button>
+          <div class="parallel-cell" style="opacity: 0.55; border-style: dashed; cursor: default;">(פנייה ישירה אל ה')</div>
+          <button type="button" class="parallel-cell is-pronoun-shift" id="pc-b4" onclick="highlightParallel('shift', document.getElementById('par-btn-all'))">שָׁמַעְתָּ קוֹלִי</button>
+        </div>
+
+        <div class="annotator-insight" id="parallel-insight">
+          <strong>השינוי המפתיע בתוך התקבולת הנרדפת:</strong> בצלע א' יונה מדבר <strong>על</strong> אלוהים בגוף שלישי (<em>"אֶל ה' וַיַּעֲנֵנִי"</em> — הוא ענה לי), המשקף ריחוק ושלב מעבר מחוסר תקשורת. בצלע ב' הוא פונה <strong>אל</strong> אלוהים בגוף שני נוכח (<em>"שָׁמַעְתָּ קוֹלִי"</em> — אתה שמעת). זוהי נקודת המפנה של החיבור מחדש לאחר הסירוב והבריחה!
+        </div>
+      </div>
+    </section>
+
+    <!-- Q&A BANK FOR INDEPENDENT STUDY -->
+    <section id="qa-bank" class="study-section reveal">
+      <div>
+        <span class="section-kicker">חיפוש תשובות • עבודה עצמית</span>
+        <h2>מאגר שאלות ותשובות מלא <em>(מתוך מערכי השיעור)</em></h2>
+        <p>
+          צריכים לבדוק תשובה לשיעורי בית או לחזור על חומר למבחן? חפשו לפי מילת מפתח או סננו לפי נושא, ולחצו על השאלה כדי לראות את התשובה המנומקת:
+        </p>
+      </div>
+
+      <div class="qa-controls">
+        <div class="field-group">
+          <label class="field-label" for="qa-search">חיפוש חופשי בשאלות ובתשובות:</label>
+          <input type="search" id="qa-search" class="text-input" placeholder="הקלידו מילת מפתח (למשל: ה&quot;א המגמה, מאיר שלו, דגה, שאול)..." oninput="filterQA()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="qa-topic">סינון לפי נושא:</label>
+          <select id="qa-topic" class="select-input" onchange="filterQA()">
+            <option value="all">כל הנושאים</option>
+            <option value="mission">פרק א' (א–ג): השליחות והבריחה</option>
+            <option value="storm">פרק א' (ד–טז): הסערה, רב החובל והמלחים</option>
+            <option value="descent">חמש הירידות של יונה (שורש יר"ד)</option>
+            <option value="midrash">פרק ב' (א–ב) ומדרש הדג והדגה</option>
+            <option value="parallel">פרק ב' (ג'): ניתוח התקבולת</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="qa-list" id="qa-list">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SELF-CHECK QUIZ -->
+    <section id="self-quiz" class="study-section reveal">
+      <div>
+        <span class="section-kicker">תרגול עצמי • בדיקת ידע</span>
+        <h2>בוחן בדיקה עצמית: <em>האם שלטתם בכל הפרקים?</em></h2>
+        <p>
+          ענו על 8 השאלות וקבלו משוב מיידי ומפורט על כל תשובה. התוצאות נשמרות אוטומטית.
+        </p>
+      </div>
+
+      <div id="quiz-container" style="display: grid; gap: var(--space-md);">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES CREDIT -->
+    <footer class="study-section" style="padding-bottom: var(--space-2xl);">
+      <div class="tonal-band" style="font-size: 0.9rem; color: var(--on-surface-variant);">
+        <strong>מקורות המדריך:</strong>
+        מבוסס על טקסט ספר יונה (פרק א' ופרק ב' א–ג), מדרש מעובד מתוך ילקוט שמעוני (רמז תק"נ), פרשנותו של מאיר שלו ("הנביא הראשון" מתוך <em>ראשית: פעמים ראשונות בתנ"ך</em>, עם עובד 2009), שירה של חנה סנש ("בדרך", מתוך <em>ללא שפה – שירים</em>), פיוט הסליחות ("בן אדם, מה לך נרדם"), ודפי העבודה והוראת המקרא של תכנית תנ"ך ממלכתי.
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA (All strings in backtick template literals to avoid apostrophe bugs)
+    // =========================================================================
+    const descentData = {
+      1: {
+        tag: `שלב 1 מתוך 5`,
+        root: `מופיע השורש: יר"ד`,
+        title: `הנמל ביפו שממנו יונה מפליג`,
+        quote: `"וַיֵּרֶד יָפוֹ" (פרק א', פסוק ג')`,
+        meaning: `<strong>משמעות הירידה:</strong> יונה עוזב את ארץ ישראל ואת תפקיד הנבואה, ויורד פיזית לנמל יפו. זהו הצעד הראשון של התרחקות מצו ה' ומקבלת אחריות.`
+      },
+      2: {
+        tag: `שלב 2 מתוך 5`,
+        root: `מופיע השורש: יר"ד`,
+        title: `הספינה שבה יונה מבקש לברוח`,
+        quote: `"וַיִּמְצָא אֳנִיָּה בָּאָה תַרְשִׁישׁ וַיִּתֵּן שְׂכָרָהּ וַיֵּרֶד בָּהּ" (פרק א', פסוק ג')`,
+        meaning: `<strong>משמעות הירידה:</strong> יונה משלם שכר מלא כדי להפליג למערב (תרשיש), הרחק מנינוה שבמזרח. הוא נכנס אל תוך כלי השיט שנושא אותו הרחק משליחותו.`
+      },
+      3: {
+        tag: `שלב 3 מתוך 5`,
+        root: `מופיע השורש: יר"ד`,
+        title: `יונה ישן בירכתי הספינה`,
+        quote: `"וְיוֹנָה יָרַד אֶל יַרְכְּתֵי הַסְּפִינָה וַיִּשְׁכַּב וַיֵּרָדַם" (פרק א', פסוק ה')`,
+        meaning: `<strong>משמעות הירידה:</strong> בשיא הסערה, כשהמלחים נאבקים על חייהם, יונה יורד למקום הנמוך והחשוך ביותר בספינה ונרדם — סמל לאדישות, ייאוש והתנתקות מן המציאות.`
+      },
+      4: {
+        tag: `שלב 4 מתוך 5`,
+        root: `מונח מקביל: הטלה למטה`,
+        title: `ההטלה אל תוך הים הסוער`,
+        quote: `"וַיִּשְׂאוּ אֶת יוֹנָה וַיְטִלֻהוּ אֶל הַיָּם" (פרק א', פסוק ט"ו)`,
+        meaning: `<strong>משמעות הירידה:</strong> יונה נופל מן הסיפון אל מעמקי המים הסוערים — חסר אונים לחלוטין. הים עומד מזעפו, אך יונה עצמו שוקע אל סכנת טביעה.`
+      },
+      5: {
+        tag: `שלב 5 מתוך 5`,
+        root: `התחתית: "בטן שאול"`,
+        title: `שהייה במעי הדג (ובמעי הדגה)`,
+        quote: `"וַיְהִי יוֹנָה בִּמְעֵי הַדָּג שְׁלֹשָׁה יָמִים וּשְׁלֹשָׁה לֵילוֹת" (פרק ב', פסוק א')`,
+        meaning: `<strong>משמעות הירידה:</strong> ההגעה לתחתית שבתחתית — שאותה יונה מכנה בשירתו "בטן שאול" (עולם המתים). לפי המדרש, העברתו מהדג הזכר אל הדגה המעוברת היא ירידה נוספת שמביאה סוף-סוף לתפילה.`
+      }
+    };
+
+    const verseInsights = {
+      all: `<strong>תובנת השכבה:</strong> השורשים המנחים <strong>יר"ד, קו"מ, יר"א וסע"ר</strong> משרטטים את הדרמה כולה: בעוד הים הולך וסוער והמלחים עוברים מפחד טבעי ליראת ה' אמתית, יונה יורד מטה ונרדם — עד שקריאת רב החובל ("קום") מכריחה אותו להגיב.`,
+      yrd: `<strong>שורש יר"ד (ירידה):</strong> בפרק א' פסוק ה' יונה "יָרַד אל ירכתי הספינה" (בהמשך ל"וירד יפו" ו"וירד בה" בפסוק ג'). הירידה הפיזית אל תחתית הספינה מבטאת הידרדרות רוחנית ונפשית והתנתקות.`,
+      qum: `<strong>שורש קו"מ (התעוררות):</strong> בתחילת הפרק ה' מצווה "קום לך אל נינוה" ויונה "קם לברוח". כאן בפסוק ו' רב החובל דורש שוב: "קוּם, קרא אל אלוהיך!" — קריאה לצאת מאדישות ולפעול.`,
+      yra: `<strong>שורש יר"א (תהליך היראה):</strong> שימו לב למעבר המרתק אצל המלחים: בפסוק ה' הם יראים מהסערה ("וייראו המלחים"), בפסוק ט' יונה מעיד "את ה'... אני ירא", ובפסוק ט"ז המלחים מגיעים ל"יראה גדולה את ה'" — אמונה שלמה!`,
+      sar: `<strong>שורש סע"ר (הים המתעצם):</strong> הים מתואר ככוח מתגבר והולך: "סער גדול", "הולך וסוער", "הסער הגדול הזה", שוב "הולך וסוער" — עד שהמלחים מטילים את יונה והים עומד מזעפו.`,
+      sailors: `<strong>הנגדת פעלים (כחול מול כתום):</strong> המלחים (בכחול) פועלים ללא הרף: יראים, זועקים, מטילים כלים, מפילים גורלות, חותרים ליבשה ומתפללים לה'. יונה (בכתום) יורד, שוכב, נרדם ומדבר רק כשנשאל.`,
+      none: `<strong>קריאה חופשית:</strong> הטקסט מוצג ללא סימוני צבע, כדי שתוכלו לתרגל בעצמכם איתור של פעלים ושורשים מנחים לפני שתבדקו את התשובות.`
+    };
+
+    const qaBankData = [
+      {
+        id: `qa1`,
+        topic: `mission`,
+        q: `מדוע האקספוזיציה בפרק א' (פסוקים א–ג) חסרה פרטים כמו "מי זה יונה" או "מה חטאו אנשי נינוה"?`,
+        a: `הכתיבה המקראית מאופיינת בצמצום ואינה מרבה בתיאורי רקע. בכתיבה מצומצמת כזו, לכל פרט שכן נמסר (השליחות לנינוה, הבריחה תרשישה, והירידה ליפו) יש חשיבות רבה לקידום הרעיון המרכזי.`
+      },
+      {
+        id: `qa2`,
+        topic: `mission`,
+        q: `מהי "ה"א המגמה" במילה "תרשישה"?`,
+        a: `שמה של העיר הוא <strong>תרשיש</strong> (ולא "תרשישה"). האות ה"א בסוף המילה נקראת <strong>ה"א המגמה</strong> ומשמעותה "אל / לכיוון תרשיש" — בדומה למילים בעברית ימינו כמו "העירה" (אל העיר) או "מערבה" (אל המערב).`
+      },
+      {
+        id: `qa3`,
+        topic: `mission`,
+        q: `מהו השורש המנחה בפתיחת הפרק (פסוקים ב–ג), וכיצד הוא מדגיש את מרדנותו של יונה?`,
+        a: `השורש המנחה הוא <strong>קו"מ</strong>. אלוהים פונה אל יונה ואומר: <em>"קוּם לֵךְ אֶל נִינְוֵה"</em>, ואילו בפסוק ג' נאמר <em>"וַיָּקָם יוֹנָה לִבְרֹחַ תַּרְשִׁישָׁה"</em>. יונה אכן "קם", אך במקום למלא את השליחות הוא קם לברוח לכיוון ההפוך.`
+      },
+      {
+        id: `qa4`,
+        topic: `mission`,
+        q: `מדוע יונה בורח מן השליחות לנינוה? (קישור לפרק ד', א–ג)`,
+        a: `יונה בורח משום שהוא יודע שאלוהים רחום וחנון, ושאם אנשי נינוה יחזרו בתשובה — אלוהים יסלח להם. יונה סבור שהחוטאים צריכים לתת את הדין על מעשיהם, והוא אינו מסכים עם דרכו הסלחנית של אלוהים במקרה זה.`
+      },
+      {
+        id: `qa5`,
+        topic: `storm`,
+        q: `הוכיחו מהפסוקים: א. יונה ידע שאינו יכול לברוח מאלוהים. ב. יונה ידע שהסערה בגללו.`,
+        a: `<strong>א.</strong> אף שבחר בים, בפסוק ט' יונה מצהיר: <em>"וְאֶת ה' אֱלֹהֵי הַשָּׁמַיִם אֲנִי יָרֵא אֲשֶׁר עָשָׂה אֶת הַיָּם וְאֶת הַיַּבָּשָׁה"</em> — כלומר הוא מודע לכך שהאל שולט גם בים.<br><strong>ב.</strong> בפסוק י"ב הוא אומר למלחים: <em>"כִּי יוֹדֵעַ אָנִי כִּי בְשֶׁלִּי הַסַּעַר הַגָּדוֹל הַזֶּה עֲלֵיכֶם"</em>.`
+      },
+      {
+        id: `qa6`,
+        topic: `storm`,
+        q: `מה אפשר ללמוד מטבלת הפעלים על ההבדל בין יונה לבין המלחים (מושג: הנגדה)?`,
+        a: `המלחים מאופיינים ב<strong>אקטיביות בלתי פוסקת</strong> (יראים, זועקים, מטילים כלים, מפילים גורלות, חותרים ליבשה להציל את יונה ומתפללים לה'), בעוד יונה נוהג ב<strong>פסיביות ואדישות</strong> (יורד, שוכב, נרדם, ואפילו מבקש מהמלחים להטיל אותו לים במקום לקפוץ). זוהי <strong>הנגדה ספרותית</strong> שמדגישה את חוסר האכפתיות של יונה מול מוסריותם של המלחים.`
+      },
+      {
+        id: `qa7`,
+        topic: `storm`,
+        q: `כיצד מפרש מאיר שלו את הירדמותו של יונה, ומה הקשר בין הפסוק ו' לפיוט "בן אדם מה לך נרדם"?`,
+        a: `<strong>מאיר שלו:</strong> טוען שיונה נמלט מן המציאות אל השינה; ההירדמות מבטאת אמנם ייאוש עמוק, אך גם <strong>אנוכיות ואדישות</strong> לגורל הזולת (הוא אינו מתפלל ואינו עוזר למלחים, כפי שלא ירצה להציל את אנשי נינוה).<br><strong>הפיוט:</strong> מפסוק ו' ("מה לך נרדם? קום, קרא אל אלוהיך") נולד פיוט הסליחות שבו העייפות והשינה הן מטאפורה לאדישות ולשאננות שממנה על האדם להתעורר.`
+      },
+      {
+        id: `qa8`,
+        topic: `descent`,
+        q: `מהן חמש הירידות של יונה, ומהן שתי המשמעויות של השורש יר"ד?`,
+        a: `<strong>חמש הירידות:</strong> (1) ירידה אל יפו; (2) ירידה אל האונייה לתרשיש; (3) ירידה אל ירכתי הספינה; (4) הטלה אל מעמקי הים; (5) שהייה במעי הדג / בטן שאול.<br><strong>שתי המשמעויות:</strong> פיזית (ממקום גבוה לנמוך) ורוחנית-נפשית (הידרדרות מצבו של יונה, ניתוק מהאל ואדישות).`
+      },
+      {
+        id: `qa9`,
+        topic: `midrash`,
+        q: `מהו השינוי הזעיר בין פרק ב' פסוק א' לפסוק ב' שעליו בנו חז"ל את מדרש ילקוט שמעוני, ומה גרם ליונה להתפלל לפי המדרש?`,
+        a: `<strong>השינוי בפסוקים:</strong> בפסוק א' נאמר שיונה היה במעי <strong>הַדָּג</strong> (לשון זכר) ושלושה ימים לא התפלל; בפסוק ב' נאמר שהתפלל ממעי <strong>הַדָּגָה</strong> (לשון נקבה).<br><strong>ההסבר המדרשי:</strong> בדג הזכר היה ליונה מקום רחב ונוח ולכן לא התפלל. ה' זימן דגה מעוברת ובה שס"ה אלפים רבבות דגיגונים (באישור הלוויתן), והדג פלט אותו לתוכה. בגלל הצפיפות, הדוחק והטינוף נשבר יונה והתפלל — זוהי אף ירידה נוספת שהורידה אותו מה"עץ" שעליו טיפס.`
+      },
+      {
+        id: `qa10`,
+        topic: `parallel`,
+        q: `זהו את האיברים הנרדפים בתקבולת שבפרק ב' פסוק ג', והסבירו מה מלמד השינוי בגוף הדקדוקי?`,
+        a: `<strong>איברים נרדפים:</strong> <em>קָרָאתִי ↔ שִׁוַּעְתִּי</em> | <em>מִצָּרָה לִי ↔ מִבֶּטֶן שְׁאוֹל</em> | <em>וַיַּעֲנֵנִי ↔ שָׁמַעְתָּ קוֹלִי</em>.<br><strong>המשמעות של השינוי הדקדוקי:</strong> בצלע א' יונה מדבר על ה' ב<strong>גוף שלישי</strong> (<em>"אֶל ה' וַיַּעֲנֵנִי"</em> — שלב מעבר מריחוק), ובצלע ב' הוא פונה אליו ב<strong>גוף שני</strong> ישירות (<em>"שָׁמַעְתָּ קוֹלִי"</em> — "אתה שמעת"). הדבר מעיד על תהליך של התקרבות וחיבור מחדש אל האל.`
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        id: `q1`,
+        question: `1. מדוע כתוב בפסוק ג' שיונה ברח "תרשישה" למרות שלעיר קוראים תרשיש?`,
+        options: [
+          `זו טעות כתיב מכוונת שמראה בלבול של יונה`,
+          `הה"א בסוף היא "ה"א המגמה" שמשמעותה "אל תרשיש"`,
+          `המילה "תרשישה" היא צורת נקבה של עיר נמל`,
+          `זהו שם נרדף לעיר נינוה שבמזרח`
+        ],
+        correct: 1,
+        explanation: `ה"א המגמה בסוף שם מקום מציינת כיוון תנועה ("אל תרשיש"), בדומה ל"העירה" או "מערבה".`
+      },
+      {
+        id: `q2`,
+        question: `2. איזה שורש מנחה חוזר בהוראת אלוהים ליונה (פסוק ב') ובמעשה הבריחה (פסוק ג') וכן בדברי רב החובל (פסוק ו')?`,
+        options: [
+          `שורש שמ"ע`,
+          `שורש זע"ק`,
+          `שורש קו"מ`,
+          `שורש הל"ך`
+        ],
+        correct: 2,
+        explanation: `השורש קו"מ: "קום לך אל נינוה", "ויקם יונה לברח", ורב החובל: "מה לך נרדם? קום קרא אל אלוהיך".`
+      },
+      {
+        id: `q3`,
+        question: `3. מה מדגימה טבלת הפעלים של פרק א' (ד–טז) בהשוואת יונה למלחים?`,
+        options: [
+          `המלחים פסיביים וממתינים לנס, בעוד יונה מציל את הספינה`,
+          `המלחים אקטיביים ומניעים את העלילה, מול יונה הפסיבי היורד ונרדם — כלי של הנגדה`,
+          `יונה והמלחים משתפים פעולה בחתירה אל היבשה`,
+          `הים הוא הדמות הפסיבית היחידה בסיפור`
+        ],
+        correct: 1,
+        explanation: `בעזרת הנגדה בין 16 פעלים פעילים של המלחים לבין פעלי הירידה והשינה של יונה, מבליט הטקסט את אדישותו.`
+      },
+      {
+        id: `q4`,
+        question: `4. כיצד מפרש מאיר שלו את הירדמותו של יונה בירכתי הספינה?`,
+        options: [
+          `יונה ישן מפני שהיה עייף מההליכה מירושלים ליפו`,
+          `השינה היא אמצעי מדיטציה לצורך קבלת נבואה`,
+          `בריחה מן המציאות אל השינה, המבטאת ייאוש עמוק אך גם אנוכיות ואדישות כלפי המלחים`,
+          `יונה לא שם לב בכלל שיש סערה בים`
+        ],
+        correct: 2,
+        explanation: `מאיר שלו מדגיש שיונה נמלט מהמציאות לשינה — ומתעלם ממצוקת המלחים ולא מתפלל למענם, בדומה ליחסו לנינוה בהמשך.`
+      },
+      {
+        id: `q5`,
+        question: `5. מהן שתי המשמעויות של השורש המנחה "יר"ד" בסיפור יונה?`,
+        options: [
+          `עלייה במעמד הנבואי וירידה כלכלית`,
+          `ירידה פיזית ממקום גבוה לנמוך, המסמלת ירידה רוחנית-נפשית והתנתקות`,
+          `ירידת גשמים וירידת רוח סערה`,
+          `ירידה מהספינה אל חוף נינוה`
+        ],
+        correct: 1,
+        explanation: `רצף הירידות הפיזיות (יפו -> ספינה -> ירכתי הספינה -> הים -> הדג) מסמל את שקיעתו הרוחנית והמוסרית של יונה.`
+      },
+      {
+        id: `q6`,
+        question: `6. על איזה פרט זעיר בטקסט בנו חז"ל את מדרש הדג והדגה בפרק ב'?`,
+        options: [
+          `המעבר מהביטוי "דג גדול" בפסוק א' ל"מעי הדגה" (זכר ← נקבה) בפסוק ב'`,
+          `המילה "ויתפלל" שמופיעה פעמיים בפסוק ב'`,
+          `הזמן המדויק "שלושה ימים ושלושה לילות"`,
+          `המילה "לילוויתן" שמוזכרת בתפילת יונה`
+        ],
+        correct: 0,
+        explanation: `חז"ל זיהו שבפסוק א' כתוב "במעי הדג" (וזאת כשלא התפלל) ואילו בפסוק ב' כתוב "ממעי הדגה" (אז התפלל).`
+      },
+      {
+        id: `q7`,
+        question: `7. מה גרם ליונה להתפלל על פי מדרש ילקוט שמעוני?`,
+        options: [
+          `הדג הזכר שוחח עמו ושכנע אותו להתפלל`,
+          `העברתו אל דגה מעוברת שבה שס"ה אלפים רבבות דגים קטנים יצרה דוחק וטינוף ששברו את עקשנותו`,
+          `הלוויתן הפחיד את יונה והזהיר אותו מפני הסערה`,
+          `יונה התגעגע אל המלחים שבספינה`
+        ],
+        correct: 1,
+        explanation: `המדרש מסביר שבדג הזכר היה ליונה מרווח ונחת; רק הצפיפות והטינוף במעי הדגה המעוברת גרמו לו להפנות לבו לתפילה.`
+      },
+      {
+        id: `q8`,
+        question: `8. מה מלמד המעבר הדקדוקי בתקבולת של פרק ב' פסוק ג' ("וַיַּעֲנֵנִי" ← "שָׁמַעְתָּ קוֹלִי")?`,
+        options: [
+          `שצלעות הפסוק עוסקות בשני אנשים שונים`,
+          `שהשירה נכתבה במקור בשפה זרה ותורגמה`,
+          `מעבר מדיבור מרוחק על ה' בגוף שלישי ("ויענני") לפנייה ישירה וקרובה אליו בגוף שני ("שמעת")`,
+          `שהאל לא הקשיב לתפילה הראשונה של יונה`
+        ],
+        correct: 2,
+        explanation: `המעבר מגוף שלישי ("ויענני") לגוף שני ("שמעת קולי") מסמל את שלב המעבר מריחוק וניתוק לחיבור מחדש ואינטימיות עם ה'.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      doneUnits: {},
+      quizAnswers: {},
+      bottleMessage: ``
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback if viewer rejects payload
+        }
+      }
+    }
+
+    async function initApp() {
+      renderQABank();
+      renderQuiz();
+      setupRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              doneUnits: saved.doneUnits || {},
+              quizAnswers: saved.quizAnswers || {},
+              bottleMessage: saved.bottleMessage || ``
+            };
+          }
+        } catch (e) {
+          // Ignore load errors
+        }
+      }
+
+      applySavedStateToUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function applySavedStateToUI() {
+      const unitIds = ['u1', 'u2', 'u3', 'u4', 'u5', 'u6'];
+      unitIds.forEach(function(id) {
+        const btn = document.getElementById('done-btn-' + id);
+        if (!btn) return;
+        const isDone = Boolean(appState.doneUnits[id]);
+        btn.classList.toggle('is-done', isDone);
+        btn.textContent = isDone ? `✓ יחידה הושלמה` : `סמן יחידה כנלמדת`;
+      });
+
+      const bottleEl = document.getElementById('bottle-input');
+      if (bottleEl && appState.bottleMessage) {
+        bottleEl.value = appState.bottleMessage;
+      }
+
+      updateProgressSummary();
+      renderQuiz();
+    }
+
+    function updateProgressSummary() {
+      const doneCount = Object.keys(appState.doneUnits).filter(function(k) {
+        return appState.doneUnits[k];
+      }).length;
+      const pct = Math.round((doneCount / 6) * 100);
+
+      const labelEl = document.getElementById('progress-label');
+      if (labelEl) {
+        labelEl.textContent = `השלמתם ${doneCount} מתוך 6 יחידות לימוד (${pct}%)`;
+      }
+      const fillEl = document.getElementById('progress-fill');
+      if (fillEl) {
+        fillEl.style.width = pct + '%';
+      }
+      const barWrap = document.getElementById('progress-bar-wrap');
+      if (barWrap) {
+        barWrap.setAttribute('aria-valuenow', String(doneCount));
+      }
+
+      const answeredIds = Object.keys(appState.quizAnswers);
+      const scorePill = document.getElementById('quiz-score-pill');
+      if (scorePill) {
+        if (answeredIds.length === 0) {
+          scorePill.textContent = `בוחן: טרם בוצע`;
+        } else {
+          let correctCount = 0;
+          quizQuestions.forEach(function(q) {
+            if (appState.quizAnswers[q.id] === q.correct) correctCount++;
+          });
+          scorePill.textContent = `בוחן: ${correctCount} / ${quizQuestions.length} נכונות`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // HOISTED INTERACTIVE HANDLERS
+    // =========================================================================
+    function toggleUnitDone(unitId, btn) {
+      appState.doneUnits[unitId] = !appState.doneUnits[unitId];
+      const isDone = appState.doneUnits[unitId];
+      if (btn) {
+        btn.classList.toggle('is-done', isDone);
+        btn.textContent = isDone ? `✓ יחידה הושלמה` : `סמן יחידה כנלמדת`;
+      }
+      updateProgressSummary();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `לחצו שוב לאישור האיפוס`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `איפוס התקדמות`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `איפוס התקדמות`;
+      appState = { doneUnits: {}, quizAnswers: {}, bottleMessage: `` };
+      const bottleEl = document.getElementById('bottle-input');
+      if (bottleEl) bottleEl.value = ``;
+      const bottleStatus = document.getElementById('bottle-status');
+      if (bottleStatus) bottleStatus.textContent = ``;
+      applySavedStateToUI();
+      persistState();
+    }
+
+    function setMapMode(mode) {
+      const missionEl = document.getElementById('svg-route-mission');
+      const flightEl = document.getElementById('svg-route-flight');
+      const captionEl = document.getElementById('map-caption');
+      const btnBoth = document.getElementById('map-btn-both');
+      const btnMission = document.getElementById('map-btn-mission');
+      const btnFlight = document.getElementById('map-btn-flight');
+
+      [btnBoth, btnMission, btnFlight].forEach(function(b) {
+        if (b) b.classList.remove('is-active', 'is-active-emerald');
+      });
+
+      if (mode === 'mission') {
+        if (missionEl) missionEl.style.opacity = '1';
+        if (flightEl) flightEl.style.opacity = '0.15';
+        if (btnMission) btnMission.classList.add('is-active-emerald');
+        if (captionEl) captionEl.innerHTML = `<strong>השליחות המקורית:</strong> ה' שולח את יונה מזרחה/צפון-מזרחה אל נינוה בירת אשור (יבשה), כדי לקרוא לתושביה הגויים לחזור בתשובה.`;
+      } else if (mode === 'flight') {
+        if (missionEl) missionEl.style.opacity = '0.15';
+        if (flightEl) flightEl.style.opacity = '1';
+        if (btnFlight) btnFlight.classList.add('is-active');
+        if (captionEl) captionEl.innerHTML = `<strong>הבריחה תרשישה:</strong> יונה יורד אל נמל יפו ועולה על אונייה המפליגה מערבה אל תרשיש (מעבר לים) — הכיוון המנוגד לחלוטין לנינוה.`;
+      } else {
+        if (missionEl) missionEl.style.opacity = '1';
+        if (flightEl) flightEl.style.opacity = '1';
+        if (btnBoth) btnBoth.classList.add('is-active-emerald');
+        if (captionEl) captionEl.innerHTML = `<strong>הניגוד המרחבי:</strong> יונה בוחר להפליג מערבה אל תוך הים הפתוח, הרחק מן היבשה ומנינוה שבמזרח — מתוך מחשבה (מוטעית) שאפשר להתרחק מנוכחות האל.`;
+      }
+    }
+
+    function setVerseMode(mode, activeBtn) {
+      const container = document.getElementById('verses-container');
+      if (container) container.setAttribute('data-mode', mode);
+
+      const chips = document.querySelectorAll('#unit-2 .filter-chip');
+      chips.forEach(function(chip) { chip.classList.remove('is-active'); });
+      if (activeBtn) activeBtn.classList.add('is-active');
+
+      const insightEl = document.getElementById('annotator-insight');
+      if (insightEl && verseInsights[mode]) {
+        insightEl.innerHTML = verseInsights[mode];
+      }
+    }
+
+    function setDebateSide(side) {
+      const btnP = document.getElementById('deb-btn-passive');
+      const btnA = document.getElementById('deb-btn-active');
+      const content = document.getElementById('debate-content');
+      if (!content) return;
+
+      if (btnP) btnP.classList.toggle('is-active', side === 'passive');
+      if (btnA) btnA.classList.toggle('is-active', side === 'active');
+
+      if (side === 'passive') {
+        content.innerHTML = `
+          <h4 style="margin: 0 0 var(--space-xs) 0; color: var(--primary);">יונה נותר באדישותו ובפסיביות שלו</h4>
+          <ul style="margin: 0; padding-inline-start: 1.2rem; display: grid; gap: var(--space-xs);">
+            <li>רב החובל דרש ממנו: <em>"קום, קרא אל אלוהיך"</em> — אך יונה <strong>אינו מתפלל</strong> בשום שלב בפרק א'!</li>
+            <li>הוא אינו יוזם שיחה: הוא מדבר רק אחרי שהגורל נופל עליו והמלחים שואלים אותו סדרת שאלות (פסוקים ז–ט).</li>
+            <li>אפילו את הפתרון הוא לא מבצע בעצמו אלא מבקש מהמלחים לעשות במקומו: <em>"שָׂאוּנִי וַהֲטִילֻנִי אֶל הַיָּם"</em> (פסוק י"ב).</li>
+          </ul>`;
+      } else {
+        content.innerHTML = `
+          <h4 style="margin: 0 0 var(--space-xs) 0; color: var(--tertiary);">יונה התעורר והחל לקחת אחריות חלקית</h4>
+          <ul style="margin: 0; padding-inline-start: 1.2rem; display: grid; gap: var(--space-xs);">
+            <li>בעקבות קריאת רב החובל והגורל, יונה מתעמת עם אמונתו ומכריז בגלוי: <em>"עִבְרִי אָנֹכִי, וְאֶת ה' אֱלֹהֵי הַשָּׁמַיִם אֲנִי יָרֵא"</em> (פסוק ט').</li>
+            <li>הוא אינו מתחמק מאשמה ולוקח אחריות מפורשת מול המלחים: <em>"כִּי יוֹדֵעַ אָנִי כִּי בְשֶׁלִּי הַסַּעַר הַגָּדוֹל הַזֶּה עֲלֵיכֶם"</em> (פסוק י"ב).</li>
+            <li>בכך שהוא מציע להטילו לים, הוא מוכן להקריב את עצמו כדי שהמלחים החפים מפשע יינצלו.</li>
+          </ul>`;
+      }
+    }
+
+    function selectDescent(stepNum) {
+      const data = descentData[stepNum];
+      if (!data) return;
+
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById('dstep-' + i);
+        if (btn) btn.classList.toggle('is-active', i === stepNum);
+
+        const dot = document.getElementById('depth-dot-' + i);
+        if (dot) {
+          dot.setAttribute('r', i === stepNum ? '9' : '7');
+          dot.setAttribute('fill', i === stepNum ? 'var(--primary)' : (i < stepNum ? 'var(--tertiary)' : 'var(--outline-variant)'));
+        }
+      }
+
+      const stageTag = document.getElementById('descent-stage-tag');
+      const rootTag = document.getElementById('descent-root-tag');
+      const titleEl = document.getElementById('descent-title');
+      const quoteEl = document.getElementById('descent-quote');
+      const meaningEl = document.getElementById('descent-meaning');
+
+      if (stageTag) stageTag.textContent = data.tag;
+      if (rootTag) rootTag.textContent = data.root;
+      if (titleEl) titleEl.textContent = data.title;
+      if (quoteEl) quoteEl.innerHTML = data.quote;
+      if (meaningEl) meaningEl.innerHTML = data.meaning;
+    }
+
+    function saveBottleMessage(val) {
+      appState.bottleMessage = val;
+      const status = document.getElementById('bottle-status');
+      if (status) {
+        status.textContent = val.trim() ? `נשמר אוטומטית בסביבת הלמידה` : ``;
+      }
+      persistState();
+    }
+
+    function highlightParallel(mode, activeBtn) {
+      const chips = document.querySelectorAll('#unit-6 .filter-chip');
+      chips.forEach(function(c) { c.classList.remove('is-active'); });
+      if (activeBtn) activeBtn.classList.add('is-active');
+
+      const cells = ['pc-a1', 'pc-a2', 'pc-a3', 'pc-a4', 'pc-b1', 'pc-b2', 'pc-b4'];
+      cells.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('is-highlighted', 'is-pair-b', 'is-pronoun-shift');
+      });
+
+      const insightEl = document.getElementById('parallel-insight');
+      if (mode === 'call') {
+        ['pc-a1', 'pc-b1'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('is-highlighted');
+        });
+        if (insightEl) {
+          insightEl.innerHTML = `<strong>איבר נרדף 1 — קָרָאתִי ↔ שִׁוַּעְתִּי:</strong> זיהוי המילה הקשה מתוך התקבולת! מהצלע הראשונה ("קראתי") אנו מבינים ש"שִׁוַּעְתִּי" בצלע השנייה משמעותה זעקה וקריאה לעזרה מתוך מצוקה.`;
+        }
+      } else if (mode === 'place') {
+        ['pc-a2', 'pc-b2'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('is-pair-b');
+        });
+        if (insightEl) {
+          insightEl.innerHTML = `<strong>איבר נרדף 2 — מִצָּרָה לִי ↔ מִבֶּטֶן שְׁאוֹל:</strong> הצלע השנייה מעצימה את הצלע הראשונה — "הצרה" של יונה היא כה עמוקה עד שהיא נחווית כ"בטן שאול" (מעמקי המוות והחנק בבטן הדגה).`;
+        }
+      } else if (mode === 'answer') {
+        ['pc-a4', 'pc-b4'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('is-highlighted');
+        });
+        if (insightEl) {
+          insightEl.innerHTML = `<strong>איבר נרדף 3 — וַיַּעֲנֵנִי ↔ שָׁמַעְתָּ קוֹלִי:</strong> היענות האל לתפילה. אך שימו לב להבדל הדקדוקי בין שתי המילים — מ"הוא ענה לי" ל"אתה שמעת קולי"!`;
+        }
+      } else {
+        ['pc-a4', 'pc-b4'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('is-pronoun-shift');
+        });
+        const a3 = document.getElementById('pc-a3');
+        if (a3) a3.classList.add('is-highlighted');
+        if (insightEl) {
+          insightEl.innerHTML = `<strong>השינוי המפתיע בתוך התקבולת הנרדפת:</strong> בצלע א' יונה מדבר <strong>על</strong> אלוהים בגוף שלישי (<em>"אֶל ה' וַיַּעֲנֵנִי"</em> — הוא ענה לי), המשקף ריחוק ושלב מעבר מחוסר תקשורת. בצלע ב' הוא פונה <strong>אל</strong> אלוהים בגוף שני נוכח (<em>"שָׁמַעְתָּ קוֹלִי"</em> — אתה שמעת). זוהי נקודת המפנה של החיבור מחדש לאחר הסירוב והבריחה!`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // Q&A BANK RENDER & FILTER
+    // =========================================================================
+    function renderQABank() {
+      const listEl = document.getElementById('qa-list');
+      if (!listEl) return;
+
+      const searchEl = document.getElementById('qa-search');
+      const topicEl = document.getElementById('qa-topic');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const topic = topicEl ? topicEl.value : 'all';
+
+      const filtered = qaBankData.filter(function(item) {
+        const matchTopic = topic === 'all' || item.topic === topic;
+        const matchQuery = !query || item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query);
+        return matchTopic && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="paper-card">לא נמצאו שאלות התואמות לחיפוש "${escapeHtml(query)}". נסו מילה אחרת או בחרו "כל הנושאים".</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function(item) {
+        return `
+          <div class="qa-item">
+            <button type="button" class="qa-question-btn" aria-expanded="false" onclick="toggleQA('${item.id}', this)">
+              <span>${item.q}</span>
+              <span aria-hidden="true" style="font-size: 1.25rem; color: var(--primary);">+</span>
+            </button>
+            <div class="qa-answer" id="ans-${item.id}" hidden>
+              ${item.a}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function filterQA() {
+      renderQABank();
+    }
+
+    function toggleQA(id, btn) {
+      const ans = document.getElementById('ans-' + id);
+      if (!ans || !btn) return;
+      const isHidden = ans.hasAttribute('hidden');
+      if (isHidden) {
+        ans.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        const sym = btn.querySelector('span[aria-hidden="true"]');
+        if (sym) sym.textContent = '−';
+      } else {
+        ans.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        const sym = btn.querySelector('span[aria-hidden="true"]');
+        if (sym) sym.textContent = '+';
+      }
+    }
+
+    // =========================================================================
+    // QUIZ RENDER & INTERACTION
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = quizQuestions.map(function(q) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === 'number';
+        const isCorrect = hasAnswered && chosen === q.correct;
+
+        const optionsHtml = q.options.map(function(opt, idx) {
+          let cls = 'quiz-opt-btn';
+          if (hasAnswered) {
+            if (idx === q.correct) cls += ' is-correct';
+            else if (idx === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">${opt}</button>`;
+        }).join('');
+
+        const feedbackHtml = hasAnswered
+          ? `<div class="quiz-feedback ${isCorrect ? 'is-ok' : 'is-err'}">
+              <strong>${isCorrect ? 'כל הכבוד — תשובה נכונה!' : 'כמעט — בדקו שוב את ההסבר:'}</strong> ${q.explanation}
+            </div>`
+          : '';
+
+        return `
+          <div class="quiz-card">
+            <h3 style="margin: 0;">${q.question}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>`;
+      }).join('');
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateProgressSummary();
+      persistState();
+    }
+
+    // =========================================================================
+    // UTILS & REVEAL OBSERVER
+    // =========================================================================
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setupRevealObserver() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function(el) { observer.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
